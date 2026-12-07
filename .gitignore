@@ -9,6 +9,7 @@ __pycache__/
 # Data files
 /data/
 /outputs/
+.ssh
 
 # Distribution / packaging
 .Python
