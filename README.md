@@ -45,6 +45,15 @@ context, fits within the default limit of 512 tokens.
 [PRM800K dataset](https://huggingface.co/datasets/tasksource/PRM800K),
 [Qwen3.5-0.8B-Base model card](https://huggingface.co/Qwen/Qwen3.5-0.8B-Base).
 
+```mermaid
+graph LR
+    data["PRM800K"] --> prepare["Prepare data"]
+    prepare -->|Train and validation splits| train["Train PRM"]
+    prepare -->|Test split| evaluate["Evaluate saved model"]
+    train -->|Saved adapter| evaluate
+    evaluate --> metrics["Accuracy and macro F1"]
+```
+
 ```sh
 make prepare
 make train ARGS="--prepared-data data/prepared"
@@ -65,13 +74,16 @@ directory to `make results` as `OUTPUT_DIR`.
 
 ## Repository layout
 
-| Path                               | Contents                                                |
-| ---------------------------------- | ------------------------------------------------------- |
-| `src/discourse_prm/cli.py`         | Command-line interface                                  |
-| `src/discourse_prm/data_loader/`   | Dataset loading, splitting, processing and tokenization |
-| `src/discourse_prm/models_loader/` | Model construction and adapter loading                  |
-| `src/discourse_prm/train.py`       | Training and evaluation                                 |
-| `tests/`                           | Data, training, and error-handling tests                |
+```text
+.
+├── experiment.toml       Experiment settings
+├── src/discourse_prm/
+│   ├── cli.py            Command-line interface
+│   ├── data_loader/      Dataset loading and preparation
+│   ├── models_loader/    Reward model and LoRA adapters
+│   └── train.py          Training and evaluation
+└── tests/                Data and training tests
+```
 
 ## Checks
 
